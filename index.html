@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase — Simple Shopping. Better Choices.</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============ TOAST ============ -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ============ HEADER / NAV ============ -->
+    <header class="site-header" id="siteHeader">
+      <div class="nav-wrap container">
+        <a href="#top" class="brand">
+          <span class="brand-tag">ShopEase</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+          <a href="#top" class="nav-link">Home</a>
+          <a href="#products" class="nav-link">Products</a>
+          <a href="#categories" class="nav-link">Categories</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search products…"
+              aria-label="Search products"
+            />
+            <button
+              id="searchBtn"
+              class="icon-btn"
+              aria-label="Search"
+              type="button"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M21 21L16.65 16.65"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            class="icon-btn cart-btn"
+            id="cartToggle"
+            aria-label="Open shopping cart"
+            type="button"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 3H5L5.4 5M5.4 5H21L18 13H7L5.4 5Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <circle cx="9" cy="19" r="1.5" fill="currentColor" />
+              <circle cx="17" cy="19" r="1.5" fill="currentColor" />
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+
+          <button
+            class="hamburger"
+            id="hamburgerBtn"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            type="button"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow-tag">01 · Everything, one tab</p>
+            <h1>Everything You Need,<br />All in One Place.</h1>
+            <p class="hero-desc">
+              Browse our collection, find what you need, and enjoy a simple
+              online shopping experience.
+            </p>
+            <div class="hero-actions">
+              <a href="#products" class="btn btn-primary" id="shopNowBtn"
+                >Shop Now</a
+              >
+              <a href="#categories" class="btn btn-ghost">Explore Categories</a>
+            </div>
+            <div class="hero-stats">
+              <div><strong>20+</strong><span>Products</span></div>
+              <div><strong>7</strong><span>Categories</span></div>
+              <div><strong>24/7</strong><span>Ordering</span></div>
+            </div>
+          </div>
+
+          <div class="hero-tags" aria-hidden="true">
+            <div class="price-tag tag-1">
+              <span class="tag-eyebrow">Best Seller</span
+              ><span class="tag-price">₱499</span
+              ><span class="tag-name">Wireless Mouse</span>
+            </div>
+            <div class="price-tag tag-2">
+              <span class="tag-eyebrow">New</span
+              ><span class="tag-price">₱1,299</span
+              ><span class="tag-name">Desk Lamp</span>
+            </div>
+            <div class="price-tag tag-3">
+              <span class="tag-eyebrow">Sale</span
+              ><span class="tag-price">₱349</span
+              ><span class="tag-name">Tote Bag</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CATEGORIES ============ -->
+      <section class="categories" id="categories">
+        <div class="container">
+          <p class="eyebrow-tag">02 · Shop by category</p>
+          <h2 class="section-title">Find your aisle</h2>
+          <div class="category-pills" id="categoryPills"></div>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCTS ============ -->
+      <section class="products" id="products">
+        <div class="container">
+          <p class="eyebrow-tag">03 · The full shelf</p>
+          <h2 class="section-title">All Products</h2>
+
+          <div class="toolbar">
+            <div class="toolbar-left" id="toolbarPills"></div>
+            <div class="toolbar-right">
+              <label for="sortSelect" class="sr-only">Sort products</label>
+              <select id="sortSelect">
+                <option value="default">Sort By: Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A-Z</option>
+                <option value="name-desc">Name: Z-A</option>
+                <option value="rating">Rating</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="result-count" id="resultCount"></p>
+
+          <div class="product-grid" id="productGrid"></div>
+          <p class="no-results" id="noResults" hidden>No products found.</p>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="about" id="about">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <p class="eyebrow-tag">04 · Who we are</p>
+            <h2 class="section-title">About ShopEase</h2>
+            <p>
+              ShopEase is a front-end e-commerce demonstration built for a
+              college web development project. It's designed to show a simple,
+              convenient shopping experience — browsing, searching, filtering,
+              cart management, and checkout — using only HTML, CSS, and
+              JavaScript.
+            </p>
+            <p>
+              No real payments are processed and no real orders are fulfilled.
+              Everything you see is simulated for demonstration purposes.
+            </p>
+          </div>
+          <div class="about-receipt" aria-hidden="true">
+            <div class="receipt-card">
+              <p class="receipt-line">SHOPEASE DEMO STORE</p>
+              <p class="receipt-dash">— — — — — — — — — —</p>
+              <p class="receipt-row"><span>Browse</span><span>✓</span></p>
+              <p class="receipt-row">
+                <span>Search &amp; Filter</span><span>✓</span>
+              </p>
+              <p class="receipt-row"><span>Add to Cart</span><span>✓</span></p>
+              <p class="receipt-row"><span>Checkout</span><span>✓</span></p>
+              <p class="receipt-dash">— — — — — — — — — —</p>
+              <p class="receipt-line">THANK YOU FOR VISITING</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="contact" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <p class="eyebrow-tag">05 · Get in touch</p>
+            <h2 class="section-title">Contact Us</h2>
+            <ul class="contact-info">
+              <li><strong>Email:</strong> cebuco.1003844@msusnd.du.ph</li>
+              <li><strong>Phone:</strong> (36) 99 4442 5016</li>
+              <li>
+                <strong>Address:</strong> 3 brg.Pikalawag, SND, LDN Philippines
+              </li>
+            </ul>
+            <div class="social-row" aria-hidden="true">
+              <span class="social-pill">FB</span>
+              <span class="social-pill">IG</span>
+              <span class="social-pill">TW</span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cName">Name</label>
+              <input type="text" id="cName" name="cName" />
+              <span class="error-msg" id="err-cName"></span>
+            </div>
+            <div class="field">
+              <label for="cEmail">Email</label>
+              <input type="email" id="cEmail" name="cEmail" />
+              <span class="error-msg" id="err-cEmail"></span>
+            </div>
+            <div class="field">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="cMessage" rows="4"></textarea>
+              <span class="error-msg" id="err-cMessage"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Send Message
+            </button>
+            <p class="form-success" id="contactSuccess" hidden>
+              Thank you! Your message has been received.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <span class="brand-tag">ShopEase</span>
+          <p>
+            Simple Shopping. Better Choices.<br />A front-end e-commerce class
+            project.
+          </p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <a href="#top">Home</a>
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h3>Categories</h3>
+          <a href="#products" data-footer-cat="Electronics">Electronics</a>
+          <a href="#products" data-footer-cat="Clothing">Clothing</a>
+          <a href="#products" data-footer-cat="School Supplies"
+            >School Supplies</a
+          >
+          <a href="#products" data-footer-cat="Beauty">Beauty</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>hello@shopease.demo</p>
+          <p>(02) 8123 4567</p>
+          <p>Quezon City, Philippines</p>
+        </div>
+      </div>
+      <p class="copyright">© 2026 ShopEase. Front-End E-Commerce Project.</p>
+    </footer>
+
+    <!-- ============ PRODUCT DETAILS MODAL ============ -->
+    <div class="modal-overlay" id="productModalOverlay">
+      <div
+        class="modal product-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalProductName"
+      >
+        <button class="modal-close" id="closeProductModal" aria-label="Close">
+          ✕
+        </button>
+        <div class="product-modal-grid">
+          <div class="product-modal-image">
+            <span class="tag-eyebrow" id="modalCategory"></span>
+            <img id="modalImage" src="" alt="" />
+          </div>
+          <div class="product-modal-info">
+            <h3 id="modalProductName"></h3>
+            <p class="modal-rating" id="modalRating"></p>
+            <p class="modal-price" id="modalPrice"></p>
+            <p class="modal-desc" id="modalDescription"></p>
+            <p class="modal-stock" id="modalStock"></p>
+            <div class="qty-row">
+              <span>Quantity</span>
+              <div class="qty-control">
+                <button
+                  type="button"
+                  id="modalQtyMinus"
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <span id="modalQty">1</span>
+                <button
+                  type="button"
+                  id="modalQtyPlus"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="modalAddToCart">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CART DRAWER ============ -->
+    <div class="drawer-overlay" id="cartOverlay">
+      <aside
+        class="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <div class="drawer-header">
+          <h3>Shopping Cart</h3>
+          <button class="modal-close" id="closeCart" aria-label="Close cart">
+            ✕
+          </button>
+        </div>
+
+        <div class="drawer-body" id="cartBody">
+          <!-- filled by JS -->
+        </div>
+
+        <div class="drawer-footer" id="cartFooter">
+          <div class="cart-totals">
+            <div class="cart-total-row">
+              <span>Subtotal</span><span id="cartSubtotal">₱0.00</span>
+            </div>
+            <div class="cart-total-row">
+              <span>Delivery</span><span id="cartDelivery">₱0.00</span>
+            </div>
+            <div class="cart-total-row cart-grand">
+              <span>Total</span><span id="cartGrandTotal">₱0.00</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-block" id="clearCartBtn">
+            Clear Cart
+          </button>
+          <button class="btn btn-primary btn-block" id="checkoutBtn">
+            Proceed to Checkout
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ============ CHECKOUT MODAL ============ -->
+    <div class="modal-overlay" id="checkoutOverlay">
+      <div
+        class="modal checkout-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="checkoutTitle"
+      >
+        <button
+          class="modal-close"
+          id="closeCheckout"
+          aria-label="Close checkout"
+        >
+          ✕
+        </button>
+        <h3 id="checkoutTitle">Checkout</h3>
+
+        <div class="checkout-grid">
+          <form id="checkoutForm" novalidate>
+            <fieldset>
+              <legend>Customer Information</legend>
+              <div class="field">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" />
+                <span class="error-msg" id="err-fullName"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" />
+                <span class="error-msg" id="err-email"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="09XXXXXXXXX" />
+                <span class="error-msg" id="err-phone"></span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Delivery Information</legend>
+              <div class="field">
+                <label for="address">Complete Address</label>
+                <input type="text" id="address" />
+                <span class="error-msg" id="err-address"></span>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="city">City</label>
+                  <input type="text" id="city" />
+                  <span class="error-msg" id="err-city"></span>
+                </div>
+                <div class="field">
+                  <label for="postalCode">Postal Code</label>
+                  <input type="text" id="postalCode" />
+                  <span class="error-msg" id="err-postalCode"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Payment Method</legend>
+              <div class="payment-options" id="paymentOptions">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="Cash on Delivery" />
+                  <span>Cash on Delivery</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="GCash" />
+                  <span>GCash</span>
+                </label>
+                <label class="payment-option">
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="Credit/Debit Card"
+                  />
+                  <span>Credit/Debit Card</span>
+                </label>
+              </div>
+              <span class="error-msg" id="err-payment"></span>
+            </fieldset>
+          </form>
+
+          <div class="order-summary">
+            <h4>Order Summary</h4>
+            <div id="summaryItems" class="summary-items"></div>
+            <div class="cart-totals">
+              <div class="cart-total-row">
+                <span>Subtotal</span><span id="summarySubtotal">₱0.00</span>
+              </div>
+              <div class="cart-total-row">
+                <span>Delivery Fee</span><span id="summaryDelivery">₱0.00</span>
+              </div>
+              <div class="cart-total-row cart-grand">
+                <span>Grand Total</span><span id="summaryTotal">₱0.00</span>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="placeOrderBtn">
+              Place Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ORDER CONFIRMATION MODAL ============ -->
+    <div class="modal-overlay" id="confirmationOverlay">
+      <div
+        class="modal confirmation-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmTitle"
+      >
+        <div class="confirm-check">✓</div>
+        <h3 id="confirmTitle">Order Confirmed!</h3>
+        <p class="confirm-sub">Thank you for your order!</p>
+
+        <div class="confirm-receipt">
+          <p class="receipt-row">
+            <span>Order Number</span><span id="confirmOrderNumber"></span>
+          </p>
+          <p class="receipt-row">
+            <span>Customer</span><span id="confirmCustomer"></span>
+          </p>
+          <p class="receipt-row">
+            <span>Total</span><span id="confirmTotal"></span>
+          </p>
+          <p class="receipt-row">
+            <span>Payment</span><span id="confirmPayment"></span>
+          </p>
+          <p class="receipt-row">
+            <span>Status</span><span>Order Processing</span>
+          </p>
+        </div>
+
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" id="continueShoppingBtn">
+            Continue Shopping
+          </button>
+          <button class="btn btn-primary" id="backToHomeBtn">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
